@@ -1,0 +1,12 @@
+rule Suspicious_LNK_ForLoop_Obfuscation
+{
+  meta:
+    author = "Detects obfuscated multi-FOR-loop command execution in .lnk files"
+    description = "Zool"
+    target_entity = "Obfuscated cmd.exe invocation with chained FOR loops"
+  strings:
+    $for_loop0 = { 64 6f 20 66 6f 72 20 25 [1-] 20 69 6e 20}
+    $b64_string   = /"[A-Za-z0-9+\/]{10,}={0,2}"/
+  condition:
+    (uint16(0) == 0x004c or uint16(0) == 0x6540) and #for_loop0 > 3 and $b64_string
+}
